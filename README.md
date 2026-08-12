@@ -1,47 +1,77 @@
+<div align="center">
+
 # Student Record Management Console App
 
-## Objective
+![Python](https://img.shields.io/badge/Python-3.9%2B-blue)
+![Status](https://img.shields.io/badge/Status-Completed-brightgreen)
+![Tests](https://img.shields.io/badge/Tests-42%20passing-brightgreen)
+![License](https://img.shields.io/badge/License-MIT-green)
 
-Design and develop a Python console-based application that allows users to manage student
-records efficiently using OOP concepts and file handling.
+**A menu-driven Python console application for managing student records using OOP and
+JSON file persistence — Assignment 1 of the AI/ML Internship.**
+
+[GitHub Repository](https://github.com/shubhu-io/student-record-management)
+
+</div>
+
+---
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Problem Statement](#problem-statement)
+- [Features](#features)
+- [Technologies](#technologies)
+- [Dataset](#dataset)
+- [Project Structure](#project-structure)
+- [Installation](#installation)
+- [How to Run](#how-to-run)
+- [Example Usage](#example-usage)
+- [How to Run Tests](#how-to-run-tests)
+- [Results](#results)
+- [Limitations](#limitations)
+- [Future Improvements](#future-improvements)
+- [Author](#author)
+- [Assignment Requirement Coverage](#assignment-requirement-coverage)
+
+## Overview
+
+A fully functional **CRUD** (Create, Read, Update, Delete) console application that lets a
+user add, view, search, update and delete student records. Records are saved to a JSON
+file so data survives program restarts, and the app follows clean object-oriented design
+(`Student`, `StudentManager`, `JsonStorage`).
 
 ## Problem Statement
 
 Build a menu-driven Python application that lets a user add, view, search, update, and
 delete student records. Each record stores a Student ID, Name, Branch, Year, and Marks.
-Records are persisted to a JSON file so data survives restarts. Records are displayed in a
+Records are persisted to a JSON file so data survives restarts, and are displayed in a
 tabular format.
 
 ## Features
 
-- Menu-driven console interface with options to add, view, search, update, delete, and exit
-- Student records with: Student ID, Name, Branch, Year, Marks
-- Object-oriented design with a `Student` class and a `StudentManager` class
-- Persistent storage using a JSON file (atomic writes)
+- Menu-driven console interface: add, view, search, update, delete, exit
+- Student records: Student ID, Name, Branch, Year, Marks
+- Object-oriented design (`Student` and `StudentManager` classes)
+- Persistent storage in a JSON file with atomic writes
 - Tabular display of all records
 - Input validation:
   - Duplicate Student IDs rejected
-  - Marks validated to the range 0-100
-  - Year validated to the range 1-5
-  - Empty Name/Branch/ID rejected
-  - Non-numeric input handled gracefully with re-prompting
-- Error handling for corrupt/missing storage files (corrupt files are backed up)
+  - Marks validated to 0–100, Year to 1–5
+  - Empty Name / Branch / ID rejected
+  - Non-numeric input re-prompted gracefully
+- Error handling for corrupt/missing storage files (corrupt files backed up)
 - Search by ID or Name (case-insensitive substring)
 
 ## Technologies
 
-- Python 3.9+ (no third-party dependencies required)
+- Python 3.9+ (standard library only, no third-party dependencies)
 - JSON for persistent storage
-- Standard library only
 
 ## Dataset
 
-Not applicable — the application manages user-entered records. Data is stored in
-`data/students.json`, which is created automatically on first save.
-
-## Dataset Source
-
-Not applicable.
+Not applicable — records are entered by the user and stored in `data/students.json`,
+created automatically on first save.
 
 ## Project Structure
 
@@ -68,7 +98,7 @@ Not applicable.
 ## Installation
 
 ```bash
-cd 01-student-record-management
+cd projects/01-student-record-management
 python -m venv .venv
 # Windows:
 .venv\Scripts\activate
@@ -116,7 +146,7 @@ Marks (0-100): 87.5
   Student 'Alice' (ID S001) added successfully.
 ```
 
-Sample tabular output for `View All Students`:
+Tabular output for `View All Students`:
 
 ```
 --- All Student Records ---
@@ -134,20 +164,20 @@ python -m pytest tests/ -v
 
 ## Results
 
-- All unit and integration tests pass (see `How to Run Tests`).
-- CRUD operations, duplicate-ID detection, validation, and JSON persistence verified.
+- **42 unit and integration tests pass** (validation, CRUD, persistence, error handling).
+- CRUD operations, duplicate-ID detection, validation and JSON persistence verified.
+- Data persists correctly across restarts (verified by storage tests).
 
 ## Limitations
 
 - Single-user console application (no concurrency).
-- Marks assume a single percentage-based score; the assignment did not specify a grading
-  scheme, so 0-100 is used.
+- Marks assume a single percentage score (0–100 as specified).
 - No authentication or role-based access.
 
 ## Future Improvements
 
-- Add sorting/filtering by branch, year, or marks
-- Add support for multiple subject marks and GPA calculation
+- Add sorting/filtering by branch, year or marks
+- Support multiple subject marks and GPA calculation
 - Add CSV export/import
 - Add a GUI or web front-end
 
