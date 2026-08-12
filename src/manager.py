@@ -112,3 +112,27 @@ class StudentManager:
     def all_students(self) -> List[Student]:
         """Return a copy of all students."""
         return list(self._students)
+
+    def summarize(self) -> dict:
+        """Summary statistics over the collection."""
+        if not self._students:
+            return {
+                "total": 0,
+                "average": 0.0,
+                "max_marks": None,
+                "min_marks": None,
+                "branches": {},
+            }
+        marks = [student.marks for student in self._students]
+        branch_counts: dict = {}
+        for student in self._students:
+            branch_counts[student.branch] = branch_counts.get(student.branch, 0) + 1
+        return {
+            "total": len(self._students),
+            "average": round(sum(marks) / len(marks), 2),
+            "max_marks": max(marks),
+            "min_marks": min(marks),
+            "branches": dict(
+                sorted(branch_counts.items(), key=lambda kv: (-kv[1], kv[0]))
+            ),
+        }

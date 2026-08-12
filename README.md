@@ -4,7 +4,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.9%2B-blue)
 ![Status](https://img.shields.io/badge/Status-Completed-brightgreen)
-![Tests](https://img.shields.io/badge/Tests-42%20passing-brightgreen)
+![Tests](https://img.shields.io/badge/Tests-44%20passing-brightgreen)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
 **A menu-driven Python console application for managing student records using OOP and
@@ -27,6 +27,7 @@ JSON file persistence — Assignment 1 of the AI/ML Internship.**
 - [Installation](#installation)
 - [How to Run](#how-to-run)
 - [Example Usage](#example-usage)
+- [Screenshots](#screenshots)
 - [How to Run Tests](#how-to-run-tests)
 - [Results](#results)
 - [Limitations](#limitations)
@@ -50,11 +51,12 @@ tabular format.
 
 ## Features
 
-- Menu-driven console interface: add, view, search, update, delete, exit
+- Menu-driven console interface: add, view, search, update, delete, statistics, exit
 - Student records: Student ID, Name, Branch, Year, Marks
 - Object-oriented design (`Student` and `StudentManager` classes)
 - Persistent storage in a JSON file with atomic writes
 - Tabular display of all records
+- Statistics view: total students, average / highest / lowest marks, per-branch counts
 - Input validation:
   - Duplicate Student IDs rejected
   - Marks validated to 0–100, Year to 1–5
@@ -133,9 +135,10 @@ Records are stored in: data/students.json
   3. Search Student
   4. Update Student
   5. Delete Student
-  6. Exit
+  6. Statistics
+  7. Exit
 ========================================================
-Enter your choice (1-6): 1
+Enter your choice (1-7): 1
 
 --- Add New Student ---
 Student ID: S001
@@ -156,6 +159,19 @@ S001 | Alice | CSE    | 2    | 87.50
 S002 | Bob   | ECE    | 1    | 99.00
 ```
 
+## Screenshots
+
+**Input** — the interactive menu and the "Add New Student" flow (prompts + typed values):
+
+![CLI input — add student flow](docs/screenshots/app_input.png)
+
+**Output** — the student table and the statistics report:
+
+![CLI output — table and statistics](docs/screenshots/app_output.png)
+
+> Images are rendered from a real program session (Chrome/Playwright not applicable — this
+> is a console app; the transcript is captured live and styled like a terminal).
+
 ## How to Run Tests
 
 ```bash
@@ -164,7 +180,8 @@ python -m pytest tests/ -v
 
 ## Results
 
-- **42 unit and integration tests pass** (validation, CRUD, persistence, error handling).
+- **44 unit and integration tests pass** (validation, CRUD, persistence, error handling,
+  statistics).
 - CRUD operations, duplicate-ID detection, validation and JSON persistence verified.
 - Data persists correctly across restarts (verified by storage tests).
 

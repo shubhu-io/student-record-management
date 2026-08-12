@@ -14,7 +14,7 @@ def run_with_inputs(manager, inputs):
     queue = list(inputs)
 
     def ask(prompt):
-        return queue.pop(0) if queue else "6"
+        return queue.pop(0) if queue else "7"
 
     ui.run(manager, ask=ask)
 
@@ -44,7 +44,7 @@ def test_full_crud_workflow(tmp_path, capsys):
             "S001",
             "y",
             "2",           # view (empty)
-            "6",           # exit
+            "7",           # exit
         ],
     )
     out = capsys.readouterr().out
@@ -68,12 +68,42 @@ def test_invalid_choice_and_invalid_numbers(tmp_path, capsys):
             "2",
             "150",         # invalid marks -> reprompt
             "50",
-            "6",
+            "7",
         ],
     )
     out = capsys.readouterr().out
     assert "Invalid choice" in out
     assert "Invalid input" in out
+
+
+def test_statistics_flow(tmp_path, capsys):
+    manager = make_manager(tmp_path)
+    run_with_inputs(
+        manager,
+        [
+            "1",           # add
+            "S001", "Alice", "CSE", "2", "80.0",
+            "1",           # add
+            "S002", "Bob", "ECE", "1", "90.0",
+            "1",           # add
+            "S003", "Carol", "CSE", "3", "70.0",
+            "6",           # statistics
+            "7",           # exit
+        ],
+    )
+    out = capsys.readouterr().out
+    assert "Total students : 3" in out
+    assert "Average marks  : 80.00" in out
+    assert "Highest marks  : 90.00" in out
+    assert "Lowest marks   : 70.00" in out
+    assert "CSE" in out and "ECE" in out
+
+
+def test_statistics_flow_empty(tmp_path, capsys):
+    manager = make_manager(tmp_path)
+    run_with_inputs(manager, ["6", "7"])
+    out = capsys.readouterr().out
+    assert "No student records to summarize." in out
 
 
 def test_duplicate_id_message(tmp_path, capsys):

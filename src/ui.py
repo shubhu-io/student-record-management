@@ -173,6 +173,22 @@ def delete_student_flow(manager: StudentManager) -> None:
         print(f"  Error: {exc}")
 
 
+def statistics_flow(manager: StudentManager) -> None:
+    """Display summary statistics with a simple bar chart."""
+    print("\n--- Statistics ---")
+    stats = manager.summarize()
+    if stats["total"] == 0:
+        print("  No student records to summarize.")
+        return
+    print(f"  Total students : {stats['total']}")
+    print(f"  Average marks  : {stats['average']:.2f}")
+    print(f"  Highest marks  : {stats['max_marks']:.2f}")
+    print(f"  Lowest marks   : {stats['min_marks']:.2f}")
+    print("  Students per branch:")
+    for branch, count in stats["branches"].items():
+        print(f"    {branch:<10} {count:>3}  {'#' * count}")
+
+
 def print_menu() -> None:
     """Display the main menu."""
     print()
@@ -184,7 +200,8 @@ def print_menu() -> None:
     print("  3. Search Student")
     print("  4. Update Student")
     print("  5. Delete Student")
-    print("  6. Exit")
+    print("  6. Statistics")
+    print("  7. Exit")
     print("=" * 56)
 
 
@@ -204,19 +221,20 @@ def run(manager: StudentManager, ask: Callable[[str], str] = input) -> None:
         "3": search_students_flow,
         "4": update_student_flow,
         "5": delete_student_flow,
+        "6": statistics_flow,
     }
     while True:
         print_menu()
         try:
-            choice = _ask("Enter your choice (1-6): ").strip()
+            choice = _ask("Enter your choice (1-7): ").strip()
         except (EOFError, KeyboardInterrupt):
             print("\nGoodbye!")
             break
-        if choice == "6":
+        if choice == "7":
             print("Thank you for using Student Record Management System!")
             break
         if choice not in actions:
-            print("  Invalid choice. Please enter a number between 1 and 6.")
+            print("  Invalid choice. Please enter a number between 1 and 7.")
             continue
         try:
             actions[choice](manager)
