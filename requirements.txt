@@ -1,0 +1,2 @@
+# No third-party dependencies required for this project.
+# Standard library only (Python 3.9+).
